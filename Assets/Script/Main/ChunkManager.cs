@@ -100,10 +100,8 @@ public class ChunkManager : MonoBehaviour
         }
     }
 
-    // 加载Chunk
     void LoadChunk(Vector2Int chunkPos)
     {
-        // 实例化Chunk
         GameObject chunkObj = Instantiate(chunkPrefab, transform);
         Chunck chunk = chunkObj.GetComponent<Chunck>();
 
@@ -114,26 +112,31 @@ public class ChunkManager : MonoBehaviour
             return;
         }
 
-        // 初始化Chunk
         chunk.Initialize(chunkPos.x, chunkPos.y);
 
-        // 存储到字典
-        loadedChunks.Add(chunkPos, chunk);
+        // 注册到世界管理器
+        if (WorldManager.Instance != null)
+        {
+            WorldManager.Instance.RegisterChunk(chunk, chunkPos.x, chunkPos.y);
+        }
 
-        // 可选：异步生成优化
-        // StartCoroutine(GenerateChunkCoroutine(chunk));
+        loadedChunks.Add(chunkPos, chunk);
     }
 
-    // 卸载Chunk
     void UnloadChunk(Vector2Int chunkPos)
     {
         if (loadedChunks.TryGetValue(chunkPos, out Chunck chunk))
         {
+            // 从世界管理器注销
+            if (WorldManager.Instance != null)
+            {
+                WorldManager.Instance.UnregisterChunk(chunkPos.x, chunkPos.y);
+            }
+
             Destroy(chunk.gameObject);
             loadedChunks.Remove(chunkPos);
         }
     }
-
     // 获取指定位置的Chunk（供其他脚本使用）
     public Chunck GetChunk(Vector2Int chunkPos)
     {

@@ -9,6 +9,9 @@ public class PlayerController : MonoBehaviour
     public float walkSpeed = 5f;      // 行走速度
     public float runSpeed = 10f;      // 奔跑速度
     public float jumpForce = 5f;      // 跳跃力度
+    public bool isJump;
+
+    private float jumpCooldown = 0f;
     public float gravity = -20f;       // 重力
 
     [Header("视角设置")]
@@ -25,7 +28,7 @@ public class PlayerController : MonoBehaviour
 
     // 移动相关变量
     private Vector3 velocity;
-    private bool isGrounded;
+    public bool isGrounded;
     private float currentSpeed;
 
     // 视角相关变量
@@ -36,13 +39,6 @@ public class PlayerController : MonoBehaviour
         // 获取组件
         controller = GetComponent<CharacterController>();
         playerCamera = GetComponentInChildren<Camera>();
-
-        // 如果没有 CharacterController，自动添加
-        if (controller == null)
-        {
-            controller = gameObject.AddComponent<CharacterController>();
-        }
-
         // 锁定鼠标到游戏窗口
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -54,18 +50,24 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         if (!canMove) return;
+        //isJump = !controller.isGrounded;
+        isGrounded = controller.isGrounded;
 
-        // 处理移动
+        // 处理重力
+        HandleGravity();
         HandleMovement();
-
         // 处理跳跃
         if (canJump)
         {
             HandleJump();
         }
 
-        // 处理重力
-        HandleGravity();
+        // 处理移动
+
+
+
+
+
 
         // 处理视角
         HandleMouseLook();
@@ -82,17 +84,23 @@ public class PlayerController : MonoBehaviour
 
         // 计算移动方向（相对于玩家朝向）
         Vector3 move = transform.right * horizontal + transform.forward * vertical;
-
-        // 应用移动
-        controller.Move(move * currentSpeed * Time.deltaTime);
+        if (horizontal != 0 || vertical != 0)
+        {
+            // 应用移动
+            controller.Move(move * currentSpeed * Time.deltaTime);
+        }
     }
 
     void HandleJump()
     {
-        // 按下空格且在地面上时跳跃
-        if (Input.GetButtonDown("Jump") && isGrounded)
+        jumpCooldown -= Time.deltaTime;
+
+        if (Input.GetButtonDown("Jump") && isGrounded && jumpCooldown <= 0)
         {
             velocity.y = Mathf.Sqrt(jumpForce * -2f * gravity);
+            jumpCooldown = 0.2f; // 200ms冷却
+            isJump = true;
+            Debug.Log("执行跳跃");
         }
     }
 
@@ -110,6 +118,7 @@ public class PlayerController : MonoBehaviour
         // 应用重力
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
+
     }
 
     void HandleMouseLook()

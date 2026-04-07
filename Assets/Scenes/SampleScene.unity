@@ -328,10 +328,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 555985772}
+  - component: {fileID: 555985774}
+  - component: {fileID: 555985775}
   - component: {fileID: 555985771}
   - component: {fileID: 555985770}
   - component: {fileID: 555985769}
-  - component: {fileID: 555985774}
   - component: {fileID: 555985773}
   m_Layer: 0
   m_Name: Player
@@ -360,9 +361,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 3.1698227
+  m_Height: 2.6855354
   m_Direction: 1
-  m_Center: {x: 0, y: -0.58491135, z: 0}
+  m_Center: {x: 0, y: -0.3123722, z: 0}
 --- !u!23 &555985770
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -422,7 +423,7 @@ Transform:
   m_GameObject: {fileID: 555985768}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.17, y: 35.2, z: 0}
+  m_LocalPosition: {x: -0.17, y: 10.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -448,13 +449,13 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 2
+  m_Height: 3.97
   m_Radius: 0.5
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
+  m_Center: {x: 0, y: -0.19, z: 0}
 --- !u!114 &555985774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -470,11 +471,34 @@ MonoBehaviour:
   walkSpeed: 5
   runSpeed: 10
   jumpForce: 5
+  isJump: 0
   gravity: -20
   mouseSensitivity: 2
   maxLookAngle: 80
   canMove: 1
   canJump: 1
+  isGrounded: 1
+--- !u!114 &555985775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 555985768}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e01bb3ce55d8f647ae8915f6ed5f257, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rayDistance: 60.7
+  blockLayer:
+    serializedVersion: 2
+    m_Bits: 1
+  selectedBlockType: 1
+  highlightMaterial: {fileID: 0}
+  highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  crosshairTexture: {fileID: 10900, guid: 0000000000000000f000000000000000, type: 0}
+  crosshairSize: 50
 --- !u!1 &630644755
 GameObject:
   m_ObjectHideFlags: 0
